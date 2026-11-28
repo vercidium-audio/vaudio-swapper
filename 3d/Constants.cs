@@ -11,6 +11,7 @@ internal static partial class Constants
     internal static List<vaudio.Vector> ToDotnet(List<vaudionativewrapper.Vector> v) => Unsafe.As<List<vaudionativewrapper.Vector>, List<vaudio.Vector>>(ref v);
 
     internal static ReadOnlySpan<vaudionativewrapper.Vector> ToNative(ReadOnlySpan<vaudio.Vector> v) => MemoryMarshal.Cast<vaudio.Vector, vaudionativewrapper.Vector>(v);
+    internal static ReadOnlySpan<vaudionativewrapper.MaterialType> ToNative(ReadOnlySpan<vaudio.MaterialType> v) => MemoryMarshal.Cast<vaudio.MaterialType, vaudionativewrapper.MaterialType>(v);
 
     internal static vaudionativewrapper.Vector ToNative(vaudio.Vector v) => new(v.X, v.Y, v.Z);
     internal static vaudio.Vector ToDotnet(vaudionativewrapper.Vector v) => new(v.X, v.Y, v.Z);
