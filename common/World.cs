@@ -223,41 +223,50 @@ public partial class World
 
     /// <summary>The average time (in milliseconds) spent by Update on the main thread. This includes time spent handling previous raytracing results, applying new settings, processing primitive updates and submitting work to background threads.</summary>
     public double MainThreadTime => isManaged ? managed.MainThreadTime : native.MainThreadTime;
+
     /// <summary>The average time (in milliseconds) spent in the preparation thread before the raytracing threads begin. This phase updates the BVH (Bounding Volume Hierarchy) acceleration structure with new, modified, and removed primitives. Higher values are a result of complex scene changes.</summary>
     public double PreparationTime => isManaged ? managed.PreparationTime : native.PreparationTime;
+
     /// <summary>
     /// The average time (in milliseconds) spent in the raytracing threads. This is the real-world elapsed time it takes for raytracing to complete, not the sum of all thread times.<br/>
     /// This value is automatically adjusted based on how many threads perform raytracing.<br/>
     /// Use this to monitor raytracing performance and adjust ray counts if needed.
     /// </summary>
     public double RaytracingTime => isManaged ? managed.RaytracingTime : native.RaytracingTime;
+
     /// <summary>
     /// The average time (in milliseconds) spent in the analysing thread after the raytracing threads complete. This phase runs after raytracing completes and calculate reverb properties.<br/>
     /// Use this to monitor raytracing performance and adjust ray counts if needed.
     /// </summary>
     public double AnalysisTime => isManaged ? managed.AnalysisTime : native.AnalysisTime;
+
     /// <summary>The average time (in milliseconds) between when Update is invoked, and when the OnReverbUpdated callback is invoked.</summary>
     public double Latency => isManaged ? managed.Latency : native.Latency;
+
     /// <summary>
     /// The average time (in milliseconds) between submitting work to the background thread pool and the first worker thread waking up. High values indicate thread wake-up / scheduling latency rather than raytracing work itself.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double SubmitToWakeTime => isManaged ? managed.SubmitToWakeTime : native.SubmitToWakeTime;
+
     /// <summary>
     /// The average time (in milliseconds) between the first worker thread waking up and the preparation work item (BVH build) finishing. This is the real-world elapsed time spent building/updating the BVH before emitter raytracing work is fanned out to other threads.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double WakeToFanoutTime => isManaged ? managed.WakeToFanoutTime : native.WakeToFanoutTime;
+
     /// <summary>
     /// The average time (in milliseconds) between the preparation work item fanning out emitter work, and the last fanned-out worker thread actually waking up to start it. High values indicate OS scheduling/wake latency across multiple threads, not time spent doing raytracing work.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double FanoutToLastWakeTime => isManaged ? managed.FanoutToLastWakeTime : native.FanoutToLastWakeTime;
+
     /// <summary>
     /// The average time (in milliseconds) between the last fanned-out worker thread waking up and the last emitter/visualisation work item completing. This isolates actual raytracing/visualisation work and work-queue contention from thread wake-up latency.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double LastWakeToWorkTime => isManaged ? managed.LastWakeToWorkTime : native.LastWakeToWorkTime;
+
     /// <summary>
     /// The average time (in milliseconds) spent executing the completion work item (reverb analysis) itself. This runs inline on whichever thread finishes the last emitter/visualisation work item, immediately after the last work item completes and before the completion event is released.<br/>
     /// Not available in the WASM build.
