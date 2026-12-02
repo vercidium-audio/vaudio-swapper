@@ -291,11 +291,19 @@ public class EAXReverb
             return ToDotnet(native.GetRelativeDirection(emitter.native));
     }
 
-    public float? GetRelativeGain(Emitter emitter)
+    public float? GetRelativeGainLF(Emitter emitter)
     {
         if (isManaged)
-            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGain(emitter.managed) : null;
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGainLF(emitter.managed) : null;
         else
-            return native.GetRelativeGain(emitter.native);
+            return native.GetRelativeGainLF(emitter.native);
+    }
+
+    public float? GetRelativeGainHF(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGainHF(emitter.managed) : null;
+        else
+            return native.GetRelativeGainHF(emitter.native);
     }
 }
