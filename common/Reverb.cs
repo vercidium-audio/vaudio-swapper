@@ -288,7 +288,6 @@ public class Reverb
     public float DecayTimeLF => isManaged ? managed.DecayTimeLF : native.DecayTimeLF;
     public float DecayTimeHF => isManaged ? managed.DecayTimeHF : native.DecayTimeHF;
     public float MaterialRoughness => isManaged ? managed.MaterialRoughness : native.MaterialRoughness;
-    public float MaterialSmoothness  => isManaged ? managed.MaterialSmoothness  : native.MaterialSmoothness;
     public float MaterialAbsorptionLF => isManaged ? managed.MaterialAbsorptionLF : native.MaterialAbsorptionLF;
     public float MaterialAbsorptionHF => isManaged ? managed.MaterialAbsorptionHF : native.MaterialAbsorptionHF;
     public float MaterialAbsorption => isManaged ? managed.MaterialAbsorption : native.MaterialAbsorption;
