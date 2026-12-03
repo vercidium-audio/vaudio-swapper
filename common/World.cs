@@ -273,22 +273,22 @@ public partial class World
     /// </summary>
     public double CompletionWorkTime => isManaged ? managed.CompletionWorkTime : native.CompletionWorkTime;
 
-    /// <summary>List of grouped EAX reverb properties for all emitters. Contains parameters compatible with EAX reverb effects.</summary>
-    public List<EAXReverb> GroupedEAX
+    /// <summary>List of grouped reverb, FMOD and other reverb properties for all emitters.</summary>
+    public List<Reverb> GroupedReverb
     {
         get
         {
-            List<EAXReverb> results = [];
+            List<Reverb> results = [];
 
             if (isManaged)
             {
-                foreach (var thing in managed.GroupedEAX)
-                    results.Add(new EAXReverb() { managed = thing });
+                foreach (var thing in managed.GroupedReverb)
+                    results.Add(new Reverb() { managed = thing });
             }
             else
             {
-                foreach (var thing in native.GroupedEAX)
-                    results.Add(new EAXReverb() { native = thing });
+                foreach (var thing in native.GroupedReverb)
+                    results.Add(new Reverb() { native = thing });
             }
 
             return results;
@@ -311,22 +311,22 @@ public partial class World
     /// <summary>The number of rays cast this frame.</summary>
     public int RaysCastThisFrame => managed?.RaysCastThisFrame ?? native.RaysCastThisFrame;
 
-    /// <summary>The maximum number of grouped EAX reverb properties shared across all emitters that affect grouped EAX. Higher values increase accuracy but are more expensive to run.</summary>
-    public int MaximumGroupedEAXCount
+    /// <summary>The maximum number of grouped reverb properties shared across all emitters. Higher values increase accuracy but are more expensive to run.</summary>
+    public int MaximumGroupedReverbCount
     {
         get
         {
             if (isManaged)
-                return managed.MaximumGroupedEAXCount;
+                return managed.MaximumGroupedReverbCount;
             else
-                return native.MaximumGroupedEAXCount;
+                return native.MaximumGroupedReverbCount;
         }
         set
         {
             if (isManaged)
-                managed.MaximumGroupedEAXCount = value;
+                managed.MaximumGroupedReverbCount = value;
             else
-                native.MaximumGroupedEAXCount = value;
+                native.MaximumGroupedReverbCount = value;
         }
     }
 
@@ -493,16 +493,16 @@ public partial class World
         }
     }
 
-    public vaudionativewrapper.managed.CustomEAXFormulaCallbacks UpdateCustomEAXFormulas(vaudio.CustomEAXFormulas formulas)
+    public vaudionativewrapper.managed.CustomReverbFormulaCallbacks UpdateCustomReverbFormulas(vaudio.CustomReverbFormulas formulas)
     {
         if (isManaged)
         {
-            managed.CustomEAXFormulas = formulas;
+            managed.CustomReverbFormulas = formulas;
             return null;
         }
         else
         {
-            return native.UpdateCustomEAXFormulas(ToNative(formulas));
+            return native.UpdateCustomReverbFormulas(ToNative(formulas));
         }
     }
 
@@ -522,7 +522,7 @@ public partial class World
             return native.HasMaterial(ToNative(type));
     }
 
-    /// <summary>This callback is invoked after EAX reverb results are updated. This gives you a chance to update your EAX effects, so they can be applied to an emitter in its Emitter.OnRaytracingComplete callback. After this, each emitter's callbacks are invoked, and then OnRaytracingResultsHandled is invoked.</summary>
+    /// <summary>This callback is invoked after reverb results are updated. This gives you a chance to update your reverb effects, so they can be applied to an emitter in its Emitter.OnRaytracingComplete callback. After this, each emitter's callbacks are invoked, and then OnRaytracingResultsHandled is invoked.</summary>
     public Action OnReverbUpdated
     {
         set

@@ -2,11 +2,11 @@
 
 namespace vaudioswapper;
 
-public class EAXReverb
+public class Reverb
 {
     public bool isManaged => native == null;
-    public vaudionativewrapper.managed.EAXReverb native;
-    public vaudio.EAXReverb managed;
+    public vaudionativewrapper.managed.Reverb native;
+    public vaudio.Reverb managed;
 
     public bool Exists
     {
@@ -283,6 +283,17 @@ public class EAXReverb
     /// <summary>Blend of late reverb to early reflections, in percent (0–100). 0 is only early reflections, 100 is only late reverb. Matches FMOD's DSP_SFXREVERB.EARLYLATEMIX</summary>
     public float EarlyLateMix => isManaged ? managed.EarlyLateMix : native.EarlyLateMix;
 
+    public float ReturnedPercent => isManaged ? managed.ReturnedPercent : native.ReturnedPercent;
+    public float OutsidePercent => isManaged ? managed.OutsidePercent : native.OutsidePercent;
+    public float DecayTimeLF => isManaged ? managed.DecayTimeLF : native.DecayTimeLF;
+    public float DecayTimeHF => isManaged ? managed.DecayTimeHF : native.DecayTimeHF;
+    public float MaterialRoughness => isManaged ? managed.MaterialRoughness : native.MaterialRoughness;
+    public float MaterialSmoothness  => isManaged ? managed.MaterialSmoothness  : native.MaterialSmoothness;
+    public float MaterialAbsorptionLF => isManaged ? managed.MaterialAbsorptionLF : native.MaterialAbsorptionLF;
+    public float MaterialAbsorptionHF => isManaged ? managed.MaterialAbsorptionHF : native.MaterialAbsorptionHF;
+    public float MaterialAbsorption => isManaged ? managed.MaterialAbsorption : native.MaterialAbsorption;
+
+
     public vaudio.Vector? GetRelativeDirection(Emitter emitter)
     {
         if (isManaged)
@@ -308,7 +319,6 @@ public class EAXReverb
         else
             return native.GetRelativeGains(emitter.native, out gainLF, out gainHF);
     }
-
 
     public float? GetRelativeGainLF(Emitter emitter)
     {

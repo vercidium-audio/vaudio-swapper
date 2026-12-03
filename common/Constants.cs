@@ -50,8 +50,8 @@ internal static partial class Constants
     internal static vaudionativewrapper.Color ToNative(vaudio.Color v) => new(v.R, v.G, v.B, v.A);
     internal static vaudio.Color ToDotnet(vaudionativewrapper.Color v) => new(v.R, v.G, v.B, v.A);
 
-    internal static vaudionativewrapper.managed.CustomEAXFormulas ToNative(vaudio.CustomEAXFormulas material)
+    internal static vaudionativewrapper.managed.CustomReverbFormulas ToNative(vaudio.CustomReverbFormulas material)
     {
-        return new CustomEAXFormulasAdapter(material);
+        return new CustomReverbFormulasAdapter(material);
     }
 }

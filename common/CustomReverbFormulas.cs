@@ -2,26 +2,27 @@
 
 namespace vaudioswapper;
 
-internal unsafe class CustomEAXFormulasAdapter : vaudionativewrapper.managed.CustomEAXFormulas
+internal unsafe class CustomReverbFormulasAdapter : vaudionativewrapper.managed.CustomReverbFormulas
 {
-    private readonly vaudio.CustomEAXFormulas inner;
+    private readonly vaudio.CustomReverbFormulas inner;
 
-    public CustomEAXFormulasAdapter(vaudio.CustomEAXFormulas inner)
+    public CustomReverbFormulasAdapter(vaudio.CustomReverbFormulas inner)
     {
         this.inner = inner;
     }
 
-    public override void Initialise(vaudionativewrapper.ProcessedReverb* processed, float totalReturnedEnergyLF, float totalReturnedEnergyHF, float echogramGranularity, float[] echogramLF, float[] echogramHF, float[] echogramAverage)
+    public override void Initialise(vaudionativewrapper.Reverb* reverb, float totalReturnedEnergyLF, float totalReturnedEnergyHF, float echogramGranularity, float[] echogramLF, float[] echogramHF, float[] echogramAverage)
     {
-        var managedProcessed = new vaudio.ProcessedReverb
+        var managedProcessed = new vaudio.Reverb()
         {
-            ReturnedPercent = processed->returnedPercent,
-            OutsidePercent = processed->outsidePercent,
-            MeasuredDecayTimeLF = processed->measuredDecayTimeLF,
-            MeasuredDecayTimeHF = processed->measuredDecayTimeHF,
-            MaterialRoughness = processed->materialRoughness,
-            MaterialAbsorptionLF = processed->materialAbsorptionLF,
-            MaterialAbsorptionHF = processed->materialAbsorptionHF
+            // TODO - this was old ProcessedReverb fields. copy anything else?
+            ReturnedPercent = reverb->returnedPercent,
+            OutsidePercent = reverb->outsidePercent,
+            DecayTimeLF = reverb->decayTimeLF,
+            DecayTimeHF = reverb->decayTimeHF,
+            MaterialRoughness = reverb->materialRoughness,
+            MaterialAbsorptionLF = reverb->materialAbsorptionLF,
+            MaterialAbsorptionHF = reverb->materialAbsorptionHF
         };
 
         inner.Initialise(managedProcessed, totalReturnedEnergyLF, totalReturnedEnergyHF, echogramGranularity, echogramLF, echogramHF, echogramAverage);
