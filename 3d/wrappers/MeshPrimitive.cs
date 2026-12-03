@@ -95,18 +95,6 @@ public class MeshPrimitive : Primitive
         }
     }
 
-    public vaudio.MaterialType PermeationMaterial
-    {
-        get => isManaged ? managed.PermeationMaterial : ToDotnet(native.PermeationMaterial);
-        set
-        {
-            if (isManaged)
-                managed.PermeationMaterial = value;
-            else
-                native.PermeationMaterial = ToNative(value);
-        }
-    }
-
     /// <summary>Can contain scale, rotation and translation components</summary>
     public vaudio.Matrix transform
     {
