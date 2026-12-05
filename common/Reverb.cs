@@ -2,11 +2,11 @@
 
 namespace vaudioswapper;
 
-public class EAXReverb
+public class Reverb
 {
     public bool isManaged => native == null;
-    public vaudionativewrapper.managed.EAXReverb native;
-    public vaudio.EAXReverb managed;
+    public vaudionativewrapper.managed.Reverb native;
+    public vaudio.Reverb managed;
 
     public bool Exists
     {
@@ -271,19 +271,67 @@ public class EAXReverb
         }
     }
 
+    /// <summary>Cutoff frequency of a low-pass filter on the reverb, in Hz (20–20000). Matches FMOD's DSP_SFXREVERB.HIGHCUT</summary>
+    public float HighCut => isManaged ? managed.HighCut : native.HighCut;
+
+    /// <summary>Gain of a low-shelf filter on the reverb at <see cref="LFReference"/>, in decibels (-36–12). Matches FMOD's DSP_SFXREVERB.LOWSHELFGAIN</summary>
+    public float LowShelfGain => isManaged ? managed.LowShelfGain : native.LowShelfGain;
+
+    /// <summary>Level of the reverb signal, in decibels (-80–20). <see cref="HighCut"/> and <see cref="LowShelfGain"/> only cut from it. Matches FMOD's DSP_SFXREVERB.WETLEVEL</summary>
+    public float WetLevel => isManaged ? managed.WetLevel : native.WetLevel;
+
+    /// <summary>Blend of late reverb to early reflections, in percent (0–100). 0 is only early reflections, 100 is only late reverb. Matches FMOD's DSP_SFXREVERB.EARLYLATEMIX</summary>
+    public float EarlyLateMix => isManaged ? managed.EarlyLateMix : native.EarlyLateMix;
+
+    public float ReturnedPercent => isManaged ? managed.ReturnedPercent : native.ReturnedPercent;
+    public float OutsidePercent => isManaged ? managed.OutsidePercent : native.OutsidePercent;
+    public float DecayTimeLF => isManaged ? managed.DecayTimeLF : native.DecayTimeLF;
+    public float DecayTimeHF => isManaged ? managed.DecayTimeHF : native.DecayTimeHF;
+    public float MaterialRoughness => isManaged ? managed.MaterialRoughness : native.MaterialRoughness;
+    public float MaterialAbsorptionLF => isManaged ? managed.MaterialAbsorptionLF : native.MaterialAbsorptionLF;
+    public float MaterialAbsorptionHF => isManaged ? managed.MaterialAbsorptionHF : native.MaterialAbsorptionHF;
+    public float MaterialAbsorption => isManaged ? managed.MaterialAbsorption : native.MaterialAbsorption;
+
+
     public vaudio.Vector? GetRelativeDirection(Emitter emitter)
     {
         if (isManaged)
-            return managed.RelativeDirections.TryGetValue(emitter.managed, out var v) ? v : null;
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeDirection(emitter.managed) : null;
         else
             return ToDotnet(native.GetRelativeDirection(emitter.native));
     }
 
-    public float? GetRelativeGain(Emitter emitter)
+    public bool GetRelativeGains(Emitter emitter, out float gainLF, out float gainHF)
+    {
+        gainLF = 0;
+        gainHF = 0;
+
+        if (isManaged)
+        {
+            if (!managed.HasRelativeResults(emitter.managed))
+                return false;
+            
+            gainLF = managed.GetRelativeGainLF(emitter.managed);
+            gainHF = managed.GetRelativeGainHF(emitter.managed);
+            return true;
+        }
+        else
+            return native.GetRelativeGains(emitter.native, out gainLF, out gainHF);
+    }
+
+    public float? GetRelativeGainLF(Emitter emitter)
     {
         if (isManaged)
-            return managed.RelativeGains.TryGetValue(emitter.managed, out var v) ? v : null;
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGainLF(emitter.managed) : null;
         else
-            return native.GetRelativeGain(emitter.native);
+            return native.GetRelativeGains(emitter.native, out var gainLF, out _) ? gainLF : null;
+    }
+
+    public float? GetRelativeGainHF(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGainHF(emitter.managed) : null;
+        else
+            return native.GetRelativeGains(emitter.native, out _, out var gainHF) ? gainHF : null;
     }
 }
