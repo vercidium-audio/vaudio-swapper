@@ -273,7 +273,7 @@ public partial class World
     /// </summary>
     public double CompletionWorkTime => isManaged ? managed.CompletionWorkTime : native.CompletionWorkTime;
 
-    /// <summary>List of grouped reverb, FMOD and other reverb properties for all emitters.</summary>
+    /// <summary>List of grouped reverb properties for all emitters.</summary>
     public List<Reverb> GroupedReverb
     {
         get

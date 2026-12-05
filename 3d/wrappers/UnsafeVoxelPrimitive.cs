@@ -78,7 +78,8 @@ public unsafe class UnsafeVoxelPrimitive : Primitive
 
     /// <summary>
     /// Invoked on the main thread once this primitive has been removed from its world and the raytracing threads no longer use its voxel data.<br/>
-    /// This is invoked by World.Update, or by World.RemovePrimitive if this primitive was never sent to the raytracing threads.
+    /// This is invoked by World.Update, or by World.RemovePrimitive if this primitive was never sent to the raytracing threads.<br/>
+    /// Until it's invoked, World.AddPrimitive throws if this primitive is added to another world. Re-adding it to the same world cancels the pending callback.
     /// </summary>
     public Action OnRemoved
     {

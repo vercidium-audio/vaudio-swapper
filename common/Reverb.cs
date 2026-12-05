@@ -274,22 +274,38 @@ public class Reverb
     /// <summary>Cutoff frequency of a low-pass filter on the reverb, in Hz (20–20000). Matches FMOD's DSP_SFXREVERB.HIGHCUT</summary>
     public float HighCut => isManaged ? managed.HighCut : native.HighCut;
 
-    /// <summary>Gain of a low-shelf filter on the reverb at <see cref="LFReference"/>, in decibels (-36–12). Matches FMOD's DSP_SFXREVERB.LOWSHELFGAIN</summary>
+    /// <summary>Gain of a low-shelf filter on the reverb at LFReference, in decibels (-36–12). Matches FMOD's DSP_SFXREVERB.LOWSHELFGAIN</summary>
     public float LowShelfGain => isManaged ? managed.LowShelfGain : native.LowShelfGain;
 
-    /// <summary>Level of the reverb signal, in decibels (-80–20). <see cref="HighCut"/> and <see cref="LowShelfGain"/> only cut from it. Matches FMOD's DSP_SFXREVERB.WETLEVEL</summary>
+    /// <summary>Level of the reverb signal, in decibels (-80–20). HighCut and LowShelfGain only cut from it. Matches FMOD's DSP_SFXREVERB.WETLEVEL</summary>
     public float WetLevel => isManaged ? managed.WetLevel : native.WetLevel;
 
     /// <summary>Blend of late reverb to early reflections, in percent (0–100). 0 is only early reflections, 100 is only late reverb. Matches FMOD's DSP_SFXREVERB.EARLYLATEMIX</summary>
     public float EarlyLateMix => isManaged ? managed.EarlyLateMix : native.EarlyLateMix;
 
+    /// <summary>The percentage of energy that returned back to the emitter.</summary>
     public float ReturnedPercent => isManaged ? managed.ReturnedPercent : native.ReturnedPercent;
+    /// <summary>The percentage of ambient occlusion energy that reached the edge of the world.</summary>
     public float OutsidePercent => isManaged ? managed.OutsidePercent : native.OutsidePercent;
+    /// <summary>
+    /// The low-frequency reverberation decay time measured from the echogram.<br/>
+    /// Calculated using RT20, RT30, or RT60 method depending on echogram length and room size.<br/>
+    /// Used to calculate DecayTime and DecayLFRatio.
+    /// </summary>
     public float DecayTimeLF => isManaged ? managed.DecayTimeLF : native.DecayTimeLF;
+    /// <summary>
+    /// The high-frequency reverberation decay time measured from the echogram.<br/>
+    /// Calculated using RT20, RT30, or RT60 method depending on echogram length and room size.<br/>
+    /// Used to calculate DecayTime and DecayHFRatio.
+    /// </summary>
     public float DecayTimeHF => isManaged ? managed.DecayTimeHF : native.DecayTimeHF;
+    /// <summary>The average roughness/scattering of all surfaces that all rays hit.</summary>
     public float MaterialRoughness => isManaged ? managed.MaterialRoughness : native.MaterialRoughness;
+    /// <summary>The average low-frequency absorption of all surfaces that all rays hit.</summary>
     public float MaterialAbsorptionLF => isManaged ? managed.MaterialAbsorptionLF : native.MaterialAbsorptionLF;
+    /// <summary>The average high-frequency absorption of all surfaces that all rays hit.</summary>
     public float MaterialAbsorptionHF => isManaged ? managed.MaterialAbsorptionHF : native.MaterialAbsorptionHF;
+    /// <summary>The average absorption of all surfaces that all rays hit.</summary>
     public float MaterialAbsorption => isManaged ? managed.MaterialAbsorption : native.MaterialAbsorption;
 
 
