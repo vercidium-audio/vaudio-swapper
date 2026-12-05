@@ -13,19 +13,50 @@ internal unsafe class CustomReverbFormulasAdapter : vaudionativewrapper.managed.
 
     public override void Initialise(vaudionativewrapper.Reverb* reverb, float totalReturnedEnergyLF, float totalReturnedEnergyHF, float echogramGranularity, float[] echogramLF, float[] echogramHF, float[] echogramAverage)
     {
-        var managedProcessed = new vaudio.Reverb()
+        // Copy every public field so custom formulas see the same Reverb in both SDKs. Relative results aren't copied
+        var managedReverb = new vaudio.Reverb()
         {
-            // TODO - this was old ProcessedReverb fields. copy anything else?
+            // EAX
+            ReflectionsDelay = reverb->reflectionsDelay,
+            Density = reverb->density,
+            Diffusion = reverb->diffusion,
+            GainLF = reverb->gainLF,
+            GainHF = reverb->gainHF,
+            Gain = reverb->gain,
+            DecayTime = reverb->decayTime,
+            DecayLFRatio = reverb->decayLFRatio,
+            DecayHFRatio = reverb->decayHFRatio,
+            ReflectionsGain = reverb->reflectionsGain,
+            LateReverbGain = reverb->lateReverbGain,
+            LateReverbDelay = reverb->lateReverbDelay,
+            EchoTime = reverb->echoTime,
+            EchoDepth = reverb->echoDepth,
+            ModulationTime = reverb->modulationTime,
+            ModulationDepth = reverb->modulationDepth,
+            AirAbsorptionGainHF = reverb->airAbsorptionGainHF,
+            HFReference = reverb->hfReference,
+            LFReference = reverb->lfReference,
+            RoomRolloffFactor = reverb->roomRolloffFactor,
+            DecayHFLimit = reverb->decayHFLimit,
+
+            // FMOD
+            HighCut = reverb->highCut,
+            LowShelfGain = reverb->lowShelfGain,
+            WetLevel = reverb->wetLevel,
+            EarlyLateMix = reverb->earlyLateMix,
+
+            // Processed
             ReturnedPercent = reverb->returnedPercent,
             OutsidePercent = reverb->outsidePercent,
             DecayTimeLF = reverb->decayTimeLF,
             DecayTimeHF = reverb->decayTimeHF,
             MaterialRoughness = reverb->materialRoughness,
             MaterialAbsorptionLF = reverb->materialAbsorptionLF,
-            MaterialAbsorptionHF = reverb->materialAbsorptionHF
+            MaterialAbsorptionHF = reverb->materialAbsorptionHF,
+            MaterialAbsorption = reverb->materialAbsorption
         };
 
-        inner.Initialise(managedProcessed, totalReturnedEnergyLF, totalReturnedEnergyHF, echogramGranularity, echogramLF, echogramHF, echogramAverage);
+        inner.Initialise(managedReverb,totalReturnedEnergyLF, totalReturnedEnergyHF, echogramGranularity, echogramLF, echogramHF, echogramAverage);
     }
 
     public override float CalculateDiffusion() => inner.CalculateDiffusion();
