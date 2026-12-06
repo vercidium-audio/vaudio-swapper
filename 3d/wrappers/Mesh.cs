@@ -53,15 +53,15 @@ public class Mesh
     }
 
     /// <summary>The material used for permeating through this mesh's interior, for every MeshPrimitive using it. Set to MaterialType.Air (default) to use each MeshPrimitive's material. Flat transmission always uses the material of the triangle that was hit</summary>
-    public vaudio.MaterialType PermeationMaterial
+    public vaudio.MaterialType permeationMaterial
     {
-        get => managed != null ? managed.PermeationMaterial : ToDotnet(native.PermeationMaterial);
+        get => managed != null ? managed.permeationMaterial : ToDotnet(native.permeationMaterial);
         set
         {
             if (managed != null)
-                managed.PermeationMaterial = value;
+                managed.permeationMaterial = value;
             else
-                native.PermeationMaterial = ToNative(value);
+                native.permeationMaterial = ToNative(value);
         }
     }
 

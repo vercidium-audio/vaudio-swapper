@@ -95,6 +95,19 @@ public class MeshPrimitive : Primitive
         }
     }
 
+    /// <summary>The material used for permeating through this primitive's mesh's interior. Changing this will affect every primitive that uses the same underlying <see cref="Mesh">. Set to MaterialType.Air (default) to use each MeshPrimitive's material</summary>
+    public vaudio.MaterialType permeationMaterial
+    {
+        get => isManaged ? managed.permeationMaterial : (vaudio.MaterialType)native.permeationMaterial;
+        set
+        {
+            if (isManaged)
+                managed.permeationMaterial = value;
+            else
+                native.permeationMaterial = (vaudionativewrapper.MaterialType)value;
+        }
+    }
+
     /// <summary>Can contain scale, rotation and translation components</summary>
     public vaudio.Matrix transform
     {
