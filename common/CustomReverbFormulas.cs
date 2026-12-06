@@ -56,7 +56,7 @@ internal unsafe class CustomReverbFormulasAdapter : vaudionativewrapper.managed.
             MaterialAbsorption = reverb->materialAbsorption
         };
 
-        inner.Initialise(managedReverb,totalReturnedEnergyLF, totalReturnedEnergyHF, echogramGranularity, echogramLF, echogramHF, echogramAverage);
+        inner.Initialise(managedReverb, totalReturnedEnergyLF, totalReturnedEnergyHF, echogramGranularity, echogramLF, echogramHF, echogramAverage);
     }
 
     public override float CalculateDiffusion() => inner.CalculateDiffusion();
