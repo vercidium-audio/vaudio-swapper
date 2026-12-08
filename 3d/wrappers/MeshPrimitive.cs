@@ -1,3 +1,5 @@
+// Human-created
+
 using System.Runtime.InteropServices;
 
 namespace vaudioswapper;
@@ -26,6 +28,28 @@ public class MeshPrimitive : Primitive
                                                                         ToNative(transform));
         else
             base.managed = new vaudio.MeshPrimitive(material, vertices, minBounds, maxBounds, transform);
+    }
+
+    public MeshPrimitive(vaudio.MaterialType material, List<vaudio.Vector> vertices, List<vaudio.MaterialType> triangleMaterials, vaudio.Vector minBounds, vaudio.Vector maxBounds, vaudio.Matrix transform) :
+        this(USE_NATIVE, material, vertices, triangleMaterials, minBounds, maxBounds, transform) { }
+
+    public MeshPrimitive(bool useNative, vaudio.MaterialType material, List<vaudio.Vector> vertices, List<vaudio.MaterialType> triangleMaterials, vaudio.Vector minBounds, vaudio.Vector maxBounds, vaudio.Matrix transform) :
+        this(useNative, material, CollectionsMarshal.AsSpan(vertices), CollectionsMarshal.AsSpan(triangleMaterials), minBounds, maxBounds, transform) { }
+
+    public MeshPrimitive(vaudio.MaterialType material, ReadOnlySpan<vaudio.Vector> vertices, ReadOnlySpan<vaudio.MaterialType> triangleMaterials, vaudio.Vector minBounds, vaudio.Vector maxBounds, vaudio.Matrix transform) :
+        this(USE_NATIVE, material, vertices, triangleMaterials, minBounds, maxBounds, transform) { }
+
+    public MeshPrimitive(bool useNative, vaudio.MaterialType material, ReadOnlySpan<vaudio.Vector> vertices, ReadOnlySpan<vaudio.MaterialType> triangleMaterials, vaudio.Vector minBounds, vaudio.Vector maxBounds, vaudio.Matrix transform)
+    {
+        if (useNative)
+            base.native = new vaudionativewrapper.managed.MeshPrimitive(ToNative(material),
+                                                                        ToNative(vertices),
+                                                                        ToNative(triangleMaterials),
+                                                                        ToNative(minBounds),
+                                                                        ToNative(maxBounds),
+                                                                        ToNative(transform));
+        else
+            base.managed = new vaudio.MeshPrimitive(material, vertices, triangleMaterials, minBounds, maxBounds, transform);
     }
 
     public MeshPrimitive(vaudio.MaterialType material, Mesh mesh, vaudio.Matrix transform) :
@@ -68,6 +92,19 @@ public class MeshPrimitive : Primitive
                 managed.material = value;
             else
                 native.material = (vaudionativewrapper.MaterialType)value;
+        }
+    }
+
+    /// <summary>The material used for permeating through this primitive's mesh's interior. Changing this will affect every primitive that uses the same underlying <see cref="Mesh">. Set to MaterialType.Air (default) to use each MeshPrimitive's material</summary>
+    public vaudio.MaterialType permeationMaterial
+    {
+        get => isManaged ? managed.permeationMaterial : (vaudio.MaterialType)native.permeationMaterial;
+        set
+        {
+            if (isManaged)
+                managed.permeationMaterial = value;
+            else
+                native.permeationMaterial = (vaudionativewrapper.MaterialType)value;
         }
     }
 

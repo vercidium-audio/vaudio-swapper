@@ -223,63 +223,72 @@ public partial class World
 
     /// <summary>The average time (in milliseconds) spent by Update on the main thread. This includes time spent handling previous raytracing results, applying new settings, processing primitive updates and submitting work to background threads.</summary>
     public double MainThreadTime => isManaged ? managed.MainThreadTime : native.MainThreadTime;
+
     /// <summary>The average time (in milliseconds) spent in the preparation thread before the raytracing threads begin. This phase updates the BVH (Bounding Volume Hierarchy) acceleration structure with new, modified, and removed primitives. Higher values are a result of complex scene changes.</summary>
     public double PreparationTime => isManaged ? managed.PreparationTime : native.PreparationTime;
+
     /// <summary>
     /// The average time (in milliseconds) spent in the raytracing threads. This is the real-world elapsed time it takes for raytracing to complete, not the sum of all thread times.<br/>
     /// This value is automatically adjusted based on how many threads perform raytracing.<br/>
     /// Use this to monitor raytracing performance and adjust ray counts if needed.
     /// </summary>
     public double RaytracingTime => isManaged ? managed.RaytracingTime : native.RaytracingTime;
+
     /// <summary>
     /// The average time (in milliseconds) spent in the analysing thread after the raytracing threads complete. This phase runs after raytracing completes and calculate reverb properties.<br/>
     /// Use this to monitor raytracing performance and adjust ray counts if needed.
     /// </summary>
     public double AnalysisTime => isManaged ? managed.AnalysisTime : native.AnalysisTime;
+
     /// <summary>The average time (in milliseconds) between when Update is invoked, and when the OnReverbUpdated callback is invoked.</summary>
     public double Latency => isManaged ? managed.Latency : native.Latency;
+
     /// <summary>
     /// The average time (in milliseconds) between submitting work to the background thread pool and the first worker thread waking up. High values indicate thread wake-up / scheduling latency rather than raytracing work itself.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double SubmitToWakeTime => isManaged ? managed.SubmitToWakeTime : native.SubmitToWakeTime;
+
     /// <summary>
     /// The average time (in milliseconds) between the first worker thread waking up and the preparation work item (BVH build) finishing. This is the real-world elapsed time spent building/updating the BVH before emitter raytracing work is fanned out to other threads.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double WakeToFanoutTime => isManaged ? managed.WakeToFanoutTime : native.WakeToFanoutTime;
+
     /// <summary>
     /// The average time (in milliseconds) between the preparation work item fanning out emitter work, and the last fanned-out worker thread actually waking up to start it. High values indicate OS scheduling/wake latency across multiple threads, not time spent doing raytracing work.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double FanoutToLastWakeTime => isManaged ? managed.FanoutToLastWakeTime : native.FanoutToLastWakeTime;
+
     /// <summary>
     /// The average time (in milliseconds) between the last fanned-out worker thread waking up and the last emitter/visualisation work item completing. This isolates actual raytracing/visualisation work and work-queue contention from thread wake-up latency.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double LastWakeToWorkTime => isManaged ? managed.LastWakeToWorkTime : native.LastWakeToWorkTime;
+
     /// <summary>
     /// The average time (in milliseconds) spent executing the completion work item (reverb analysis) itself. This runs inline on whichever thread finishes the last emitter/visualisation work item, immediately after the last work item completes and before the completion event is released.<br/>
     /// Not available in the WASM build.
     /// </summary>
     public double CompletionWorkTime => isManaged ? managed.CompletionWorkTime : native.CompletionWorkTime;
 
-    /// <summary>List of grouped EAX reverb properties for all emitters. Contains parameters compatible with EAX reverb effects.</summary>
-    public List<EAXReverb> GroupedEAX
+    /// <summary>List of grouped reverb properties for all emitters.</summary>
+    public List<Reverb> GroupedReverb
     {
         get
         {
-            List<EAXReverb> results = [];
+            List<Reverb> results = [];
 
             if (isManaged)
             {
-                foreach (var thing in managed.GroupedEAX)
-                    results.Add(new EAXReverb() { managed = thing });
+                foreach (var thing in managed.GroupedReverb)
+                    results.Add(new Reverb() { managed = thing });
             }
             else
             {
-                foreach (var thing in native.GroupedEAX)
-                    results.Add(new EAXReverb() { native = thing });
+                foreach (var thing in native.GroupedReverb)
+                    results.Add(new Reverb() { native = thing });
             }
 
             return results;
@@ -302,22 +311,22 @@ public partial class World
     /// <summary>The number of rays cast this frame.</summary>
     public int RaysCastThisFrame => managed?.RaysCastThisFrame ?? native.RaysCastThisFrame;
 
-    /// <summary>The maximum number of grouped EAX reverb properties shared across all emitters that affect grouped EAX. Higher values increase accuracy but are more expensive to run.</summary>
-    public int MaximumGroupedEAXCount
+    /// <summary>The maximum number of grouped reverb properties shared across all emitters. Higher values increase accuracy but are more expensive to run.</summary>
+    public int MaximumGroupedReverbCount
     {
         get
         {
             if (isManaged)
-                return managed.MaximumGroupedEAXCount;
+                return managed.MaximumGroupedReverbCount;
             else
-                return native.MaximumGroupedEAXCount;
+                return native.MaximumGroupedReverbCount;
         }
         set
         {
             if (isManaged)
-                managed.MaximumGroupedEAXCount = value;
+                managed.MaximumGroupedReverbCount = value;
             else
-                native.MaximumGroupedEAXCount = value;
+                native.MaximumGroupedReverbCount = value;
         }
     }
 
@@ -484,16 +493,16 @@ public partial class World
         }
     }
 
-    public vaudionativewrapper.managed.CustomEAXFormulaCallbacks UpdateCustomEAXFormulas(vaudio.CustomEAXFormulas formulas)
+    public vaudionativewrapper.managed.CustomReverbFormulaCallbacks UpdateCustomReverbFormulas(vaudio.CustomReverbFormulas formulas)
     {
         if (isManaged)
         {
-            managed.CustomEAXFormulas = formulas;
+            managed.CustomReverbFormulas = formulas;
             return null;
         }
         else
         {
-            return native.UpdateCustomEAXFormulas(ToNative(formulas));
+            return native.UpdateCustomReverbFormulas(ToNative(formulas));
         }
     }
 
@@ -513,7 +522,7 @@ public partial class World
             return native.HasMaterial(ToNative(type));
     }
 
-    /// <summary>This callback is invoked after EAX reverb results are updated. This gives you a chance to update your EAX effects, so they can be applied to an emitter in its Emitter.OnRaytracingComplete callback. After this, each emitter's callbacks are invoked, and then OnRaytracingResultsHandled is invoked.</summary>
+    /// <summary>This callback is invoked after reverb results are updated. This gives you a chance to update your reverb effects, so they can be applied to an emitter in its Emitter.OnRaytracingComplete callback. After this, each emitter's callbacks are invoked, and then OnRaytracingResultsHandled is invoked.</summary>
     public Action OnReverbUpdated
     {
         set
