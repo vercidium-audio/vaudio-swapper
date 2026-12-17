@@ -475,6 +475,25 @@ public partial class World
         }
     }
 
+    /// <summary>The epsilon value used for raytracing and primitive intersections</summary>
+    public float Epsilon
+    {
+        get
+        {
+            if (isManaged)
+                return managed.Epsilon;
+            else
+                return native.Epsilon;
+        }
+        set
+        {
+            if (isManaged)
+                managed.Epsilon = value;
+            else
+                native.Epsilon = value;
+        }
+    }
+
     /// <summary>Air absorption settings. Set to null to disable air absorption.</summary>
     public AirAbsorptionSettings AirAbsorption
     {

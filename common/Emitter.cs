@@ -993,7 +993,7 @@ public unsafe partial class Emitter
     /// Whether this emitter groups its targets into clusters, to reduce the number of occlusion and permeation rays it casts.<br/>
     /// Within each cluster, this emitter casts occlusion and permeation rays towards the targets in the cluster in round robin, and each target gets the same low pass filter.<br/>
     /// This is set on the emitter that casts the rays (e.g. the listener), not on its targets. For sharing rays between emitters, see ClusteringEnabled.<br/>
-    /// If this emitter is in a cluster with other emitters that have targets, its targets are only clustered if all of them have this enabled, using the smallest TargetClusteringDistance.
+    /// This value must be the same for emitters to cluster together. If this emitter is in a cluster with other emitters that have targets, the cluster uses the smallest TargetClusteringDistance.
     /// </summary>
     public bool TargetClusteringEnabled
     {
