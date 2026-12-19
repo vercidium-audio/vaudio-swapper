@@ -622,6 +622,15 @@ public partial class World
         }
     }
 
+    /// <summary>The position of the camera in the debug window (dev build only)</summary>
+    public vaudio.UIVector CursorPosition
+    {
+        get
+        {
+            return isManaged ? managed.CursorPosition : new(0, 0);// ToDotnet(native.CursorPosition);
+        }
+    }
+
     /// <summary>Whether to render rays in the debug window (dev build only)</summary>
     public bool ShouldRenderRays
     {
