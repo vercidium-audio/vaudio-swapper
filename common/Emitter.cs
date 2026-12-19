@@ -149,6 +149,18 @@ public unsafe partial class Emitter
         }
     }
 
+    public float ReverbPortalThreshold
+    {
+        get => isManaged ? managed.ReverbPortalThreshold : throw new NotSupportedException("ReverbPortalThreshold is not in the C SDK yet");
+        set
+        {
+            if (isManaged)
+                managed.ReverbPortalThreshold = value;
+            else
+                throw new NotSupportedException("ReverbPortalThreshold is not in the C SDK yet");
+        }
+    }
+
     /// <summary>Whether to clamp this emitter's position within the world bounds.</summary>
     public bool ClampPosition
     {

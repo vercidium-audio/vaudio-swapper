@@ -317,6 +317,22 @@ public class Reverb
             return ToDotnet(native.GetRelativeDirection(emitter.native));
     }
 
+    public vaudio.Vector? GetRelativeDirectionPortal(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeDirectionPortal(emitter.managed) : null;
+        else
+            throw new NotSupportedException("GetRelativeDirectionPortal is not in the C SDK yet");
+    }
+
+    public vaudio.Vector? GetRelativeDirectionDirect(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeDirectionDirect(emitter.managed) : null;
+        else
+            throw new NotSupportedException("GetRelativeDirectionDirect is not in the C SDK yet");
+    }
+
     public bool GetRelativeGains(Emitter emitter, out float gainLF, out float gainHF)
     {
         gainLF = 0;
