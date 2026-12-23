@@ -8,268 +8,70 @@ public class Reverb
     public vaudionativewrapper.managed.Reverb native;
     public vaudio.Reverb managed;
 
-    public bool Exists
-    {
-        get
-        {
-            if (isManaged)
-                return managed != null;
-
-            return native != null;
-        }
-    }
+    public bool Exists => isManaged ? (managed != null) : (native != null);
 
     /// <summary>Delay before early reflections are heard, in seconds (0–0.3)</summary>
-    public float ReflectionsDelay
-    {
-        get
-        {
-            if (isManaged)
-                return managed.ReflectionsDelay;
-            else
-                return native.ReflectionsDelay;
-        }
-    }
+    public float ReflectionsDelay => isManaged ? managed.ReflectionsDelay : native.ReflectionsDelay;
 
     /// <summary>Modal density of the late reverberation (0–1)</summary>
-    public float Density
-    {
-        get
-        {
-            if (isManaged)
-                return managed.Density;
-            else
-                return native.Density;
-        }
-    }
+    public float Density => isManaged ? managed.Density : native.Density;
 
     /// <summary>Echo diffusion of the late reverberation (0–1)</summary>
-    public float Diffusion
-    {
-        get
-        {
-            if (isManaged)
-                return managed.Diffusion;
-            else
-                return native.Diffusion;
-        }
-    }
+    public float Diffusion => isManaged ? managed.Diffusion : native.Diffusion;
 
     /// <summary>Low-frequency gain of the reverb (0–1)</summary>
-    public float GainLF
-    {
-        get
-        {
-            if (isManaged)
-                return managed.GainLF;
-            else
-                return native.GainLF;
-        }
-    }
+    public float GainLF => isManaged ? managed.GainLF : native.GainLF;
 
     /// <summary>High-frequency gain of the reverb (0–1)</summary>
-    public float GainHF
-    {
-        get
-        {
-            if (isManaged)
-                return managed.GainHF;
-            else
-                return native.GainHF;
-        }
-    }
+    public float GainHF => isManaged ? managed.GainHF : native.GainHF;
 
     /// <summary>Overall linear gain of the reverb (0–1)</summary>
-    public float Gain
-    {
-        get
-        {
-            if (isManaged)
-                return managed.Gain;
-            else
-                return native.Gain;
-        }
-    }
+    public float Gain => isManaged ? managed.Gain : native.Gain;
 
     /// <summary>Reverberation decay time at mid frequencies, in seconds (0.1–20)</summary>
-    public float DecayTime
-    {
-        get
-        {
-            if (isManaged)
-                return managed.DecayTime;
-            else
-                return native.DecayTime;
-        }
-    }
+    public float DecayTime => isManaged ? managed.DecayTime : native.DecayTime;
 
     /// <summary>Ratio of low-frequency decay time to mid-frequency decay time (0.1–2)</summary>
-    public float DecayLFRatio
-    {
-        get
-        {
-            if (isManaged)
-                return managed.DecayLFRatio;
-            else
-                return native.DecayLFRatio;
-        }
-    }
+    public float DecayLFRatio => isManaged ? managed.DecayLFRatio : native.DecayLFRatio;
 
     /// <summary>Ratio of high-frequency decay time to mid-frequency decay time (0.1–2)</summary>
-    public float DecayHFRatio
-    {
-        get
-        {
-            if (isManaged)
-                return managed.DecayHFRatio;
-            else
-                return native.DecayHFRatio;
-        }
-    }
+    public float DecayHFRatio => isManaged ? managed.DecayHFRatio : native.DecayHFRatio;
 
     /// <summary>Linear gain of early reflections (0–3.16)</summary>
-    public float ReflectionsGain
-    {
-        get
-        {
-            if (isManaged)
-                return managed.ReflectionsGain;
-            else
-                return native.ReflectionsGain;
-        }
-    }
+    public float ReflectionsGain => isManaged ? managed.ReflectionsGain : native.ReflectionsGain;
 
     /// <summary>Linear gain of late reverberation (0–10)</summary>
-    public float LateReverbGain
-    {
-        get
-        {
-            if (isManaged)
-                return managed.LateReverbGain;
-            else
-                return native.LateReverbGain;
-        }
-    }
+    public float LateReverbGain => isManaged ? managed.LateReverbGain : native.LateReverbGain;
 
     /// <summary>Delay of late reverberation relative to early reflections, in seconds (0–0.1)</summary>
-    public float LateReverbDelay
-    {
-        get
-        {
-            if (isManaged)
-                return managed.LateReverbDelay;
-            else
-                return native.LateReverbDelay;
-        }
-    }
+    public float LateReverbDelay => isManaged ? managed.LateReverbDelay : native.LateReverbDelay;
 
     /// <summary>Cycling time of the echo effect, in seconds (0.075–0.25)</summary>
-    public float EchoTime
-    {
-        get
-        {
-            if (isManaged)
-                return managed.EchoTime;
-            else
-                return native.EchoTime;
-        }
-    }
+    public float EchoTime => isManaged ? managed.EchoTime : native.EchoTime;
 
     /// <summary>Amplitude of the echo effect (0–1)</summary>
-    public float EchoDepth
-    {
-        get
-        {
-            if (isManaged)
-                return managed.EchoDepth;
-            else
-                return native.EchoDepth;
-        }
-    }
+    public float EchoDepth => isManaged ? managed.EchoDepth : native.EchoDepth;
 
     /// <summary>Cycling time of the modulation effect, in seconds (0.04–4)</summary>
-    public float ModulationTime
-    {
-        get
-        {
-            if (isManaged)
-                return managed.ModulationTime;
-            else
-                return native.ModulationTime;
-        }
-    }
+    public float ModulationTime => isManaged ? managed.ModulationTime : native.ModulationTime;
 
     /// <summary>Amplitude of the modulation effect (0–1)</summary>
-    public float ModulationDepth
-    {
-        get
-        {
-            if (isManaged)
-                return managed.ModulationDepth;
-            else
-                return native.ModulationDepth;
-        }
-    }
+    public float ModulationDepth => isManaged ? managed.ModulationDepth : native.ModulationDepth;
 
     /// <summary>Linear gain applied per meter of distance for high-frequency air absorption (0.892–1)</summary>
-    public float AirAbsorptionGainHF
-    {
-        get
-        {
-            if (isManaged)
-                return managed.AirAbsorptionGainHF;
-            else
-                return native.AirAbsorptionGainHF;
-        }
-    }
+    public float AirAbsorptionGainHF => isManaged ? managed.AirAbsorptionGainHF : native.AirAbsorptionGainHF;
 
     /// <summary>Reference frequency for high-frequency decay ratio, in Hz (1000–20000)</summary>
-    public float HFReference
-    {
-        get
-        {
-            if (isManaged)
-                return managed.HFReference;
-            else
-                return native.HFReference;
-        }
-    }
+    public float HFReference => isManaged ? managed.HFReference : native.HFReference;
 
     /// <summary>Reference frequency for low-frequency decay ratio, in Hz (20–1000)</summary>
-    public float LFReference
-    {
-        get
-        {
-            if (isManaged)
-                return managed.LFReference;
-            else
-                return native.LFReference;
-        }
-    }
+    public float LFReference => isManaged ? managed.LFReference : native.LFReference;
 
     /// <summary>Rolloff factor for reflected sound sources (0–10)</summary>
-    public float RoomRolloffFactor
-    {
-        get
-        {
-            if (isManaged)
-                return managed.RoomRolloffFactor;
-            else
-                return native.RoomRolloffFactor;
-        }
-    }
+    public float RoomRolloffFactor => isManaged ? managed.RoomRolloffFactor : native.RoomRolloffFactor;
 
     /// <summary>Whether to limit high-frequency decay time to the air absorption limit (0 or 1)</summary>
-    public int DecayHFLimit
-    {
-        get
-        {
-            if (isManaged)
-                return managed.DecayHFLimit;
-            else
-                return native.DecayHFLimit;
-        }
-    }
+    public int DecayHFLimit => isManaged ? managed.DecayHFLimit : native.DecayHFLimit;
 
     /// <summary>Cutoff frequency of a low-pass filter on the reverb, in Hz (20–20000). Matches FMOD's DSP_SFXREVERB.HIGHCUT</summary>
     public float HighCut => isManaged ? managed.HighCut : native.HighCut;
@@ -287,18 +89,12 @@ public class Reverb
     public float ReturnedPercent => isManaged ? managed.ReturnedPercent : native.ReturnedPercent;
     /// <summary>The percentage of ambient occlusion energy that reached the edge of the world.</summary>
     public float OutsidePercent => isManaged ? managed.OutsidePercent : native.OutsidePercent;
-    /// <summary>
-    /// The low-frequency reverberation decay time measured from the echogram.<br/>
-    /// Calculated using RT20, RT30, or RT60 method depending on echogram length and room size.<br/>
-    /// Used to calculate DecayTime and DecayLFRatio.
-    /// </summary>
+
+    /// <summary>The low-frequency decay time in seconds.</summary>
     public float DecayTimeLF => isManaged ? managed.DecayTimeLF : native.DecayTimeLF;
-    /// <summary>
-    /// The high-frequency reverberation decay time measured from the echogram.<br/>
-    /// Calculated using RT20, RT30, or RT60 method depending on echogram length and room size.<br/>
-    /// Used to calculate DecayTime and DecayHFRatio.
-    /// </summary>
+    /// <summary>The high-frequency decay time in seconds.</summary>
     public float DecayTimeHF => isManaged ? managed.DecayTimeHF : native.DecayTimeHF;
+
     /// <summary>The average roughness/scattering of all surfaces that all rays hit.</summary>
     public float MaterialRoughness => isManaged ? managed.MaterialRoughness : native.MaterialRoughness;
     /// <summary>The average low-frequency absorption of all surfaces that all rays hit.</summary>
@@ -308,41 +104,42 @@ public class Reverb
     /// <summary>The average absorption of all surfaces that all rays hit.</summary>
     public float MaterialAbsorption => isManaged ? managed.MaterialAbsorption : native.MaterialAbsorption;
 
-
     public vaudio.Vector? GetRelativeDirection(Emitter emitter)
     {
         if (isManaged)
-            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeDirection(emitter.managed) : null;
+            return managed.GetRelativeDirection(emitter.managed);
         else
             return ToDotnet(native.GetRelativeDirection(emitter.native));
     }
 
-    public vaudio.Vector? GetRelativeDirectionPortal(Emitter emitter)
+    public vaudio.Vector? GetRelativePortalDirection(Emitter emitter)
     {
         if (isManaged)
-            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeDirectionPortal(emitter.managed) : null;
+            return managed.GetRelativePortalDirection(emitter.managed);
         else
-            throw new NotSupportedException("GetRelativeDirectionPortal is not in the C SDK yet");
+            throw new NotSupportedException("GetRelativePortalDirection is not in the C SDK yet");
     }
 
-    public vaudio.Vector? GetRelativeDirectionDirect(Emitter emitter)
+    public vaudio.Vector? GetRelativePortalPosition(Emitter emitter, vaudio.Vector sourcePosition)
     {
         if (isManaged)
-            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeDirectionDirect(emitter.managed) : null;
+            return managed.GetRelativePortalPosition(emitter.managed, sourcePosition);
         else
-            throw new NotSupportedException("GetRelativeDirectionDirect is not in the C SDK yet");
+            throw new NotSupportedException("GetRelativePortalPosition is not in the C SDK yet");
+    }
+
+    public vaudio.Vector? GetRelativeDirectDirection(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.GetRelativeDirectDirection(emitter.managed);
+        else
+            throw new NotSupportedException("GetRelativeDirectDirection is not in the C SDK yet");
     }
 
     public bool GetRelativeGains(Emitter emitter, out float gainLF, out float gainHF)
     {
-        gainLF = 0;
-        gainHF = 0;
-
         if (isManaged)
         {
-            if (!managed.HasRelativeResults(emitter.managed))
-                return false;
-            
             gainLF = managed.GetRelativeGainLF(emitter.managed);
             gainHF = managed.GetRelativeGainHF(emitter.managed);
             return true;
@@ -354,7 +151,7 @@ public class Reverb
     public float? GetRelativeGainLF(Emitter emitter)
     {
         if (isManaged)
-            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGainLF(emitter.managed) : null;
+            return managed.GetRelativeGainLF(emitter.managed);
         else
             return native.GetRelativeGains(emitter.native, out var gainLF, out _) ? gainLF : null;
     }
@@ -362,8 +159,26 @@ public class Reverb
     public float? GetRelativeGainHF(Emitter emitter)
     {
         if (isManaged)
-            return managed.HasRelativeResults(emitter.managed) ? managed.GetRelativeGainHF(emitter.managed) : null;
+            return managed.GetRelativeGainHF(emitter.managed);
         else
             return native.GetRelativeGains(emitter.native, out _, out var gainHF) ? gainHF : null;
+    }
+
+    /// <summary>How much of the reverb's low-frequency energy reaches the emitter through the portal</summary>
+    public float? GetRelativePortalGainLF(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.GetRelativePortalGainLF(emitter.managed);
+        else
+            throw new NotSupportedException("GetRelativePortalGainLF is not in the C SDK yet");
+    }
+
+    /// <summary>How much of the reverb's high-frequency energy reaches the emitter through the portal</summary>
+    public float? GetRelativePortalGainHF(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.GetRelativePortalGainHF(emitter.managed);
+        else
+            throw new NotSupportedException("GetRelativePortalGainHF is not in the C SDK yet");
     }
 }

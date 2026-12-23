@@ -631,6 +631,22 @@ public partial class World
         }
     }
 
+    /// <summary>Returns true if a key is currently held down in the debug window (dev build only). Always false for the C SDK, which doesn't forward key events</summary>
+    public bool IsKeyPressed(vaudio.Key keyCode)
+    {
+        return isManaged && managed.IsKeyPressed(keyCode);
+    }
+
+    /// <summary>Callback invoked on every key press / release in the debug window (dev build only). Never invoked for the C SDK, which doesn't forward key events</summary>
+    public Action<vaudio.KeyEvent> OnKeyEvent
+    {
+        set
+        {
+            if (isManaged)
+                managed.OnKeyEvent = value;
+        }
+    }
+
     /// <summary>Whether to render rays in the debug window (dev build only)</summary>
     public bool ShouldRenderRays
     {

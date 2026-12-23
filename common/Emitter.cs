@@ -698,6 +698,24 @@ public unsafe partial class Emitter
             return new LowPassFilter(native.GetTargetFilter(target.native));
     }
 
+    // Prototype, managed only
+    public LowPassFilter GetTargetOcclusionFilter(Emitter target)
+    {
+        if (isManaged)
+            return new LowPassFilter(managed.GetTargetOcclusionFilter(target.managed));
+        else
+            throw new NotSupportedException("GetTargetOcclusionFilter isn't in the C SDK yet");
+    }
+
+    // Prototype, managed only
+    public LowPassFilter GetTargetPermeationFilter(Emitter target)
+    {
+        if (isManaged)
+            return new LowPassFilter(managed.GetTargetPermeationFilter(target.managed));
+        else
+            throw new NotSupportedException("GetTargetPermeationFilter isn't in the C SDK yet");
+    }
+
     public void ResetTrails()
     {
         if (isManaged)
