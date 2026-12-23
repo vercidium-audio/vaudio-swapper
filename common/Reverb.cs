@@ -164,6 +164,15 @@ public class Reverb
             return native.GetRelativeGains(emitter.native, out _, out var gainHF) ? gainHF : null;
     }
 
+    /// <summary>Get reverb properties relative to the provided emitter</summary>
+    public vaudio.RelativeReverb GetRelativeReverb(Emitter emitter)
+    {
+        if (isManaged)
+            return managed.GetRelativeReverb(emitter.managed);
+        else
+            throw new NotSupportedException("GetRelativeReverb is not in the C SDK yet");
+    }
+
     /// <summary>How much of the reverb's low-frequency energy reaches the emitter through the portal</summary>
     public float? GetRelativePortalGainLF(Emitter emitter)
     {

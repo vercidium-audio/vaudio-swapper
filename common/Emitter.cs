@@ -161,6 +161,32 @@ public unsafe partial class Emitter
         }
     }
 
+    /// <summary>How focused early reflections are in Reverb.GetRelativeReverb, from 0 (all around this emitter) to 1 (from a single point)</summary>
+    public float RelativeReverbReflectionsFocus
+    {
+        get => isManaged ? managed.RelativeReverbReflectionsFocus : throw new NotSupportedException("RelativeReverbReflectionsFocus is not in the C SDK yet");
+        set
+        {
+            if (isManaged)
+                managed.RelativeReverbReflectionsFocus = value;
+            else
+                throw new NotSupportedException("RelativeReverbReflectionsFocus is not in the C SDK yet");
+        }
+    }
+
+    /// <summary>How focused late reverb is in Reverb.GetRelativeReverb, from 0 (all around this emitter) to 1 (from a single point)</summary>
+    public float RelativeReverbLateFocus
+    {
+        get => isManaged ? managed.RelativeReverbLateFocus : throw new NotSupportedException("RelativeReverbLateFocus is not in the C SDK yet");
+        set
+        {
+            if (isManaged)
+                managed.RelativeReverbLateFocus = value;
+            else
+                throw new NotSupportedException("RelativeReverbLateFocus is not in the C SDK yet");
+        }
+    }
+
     /// <summary>Whether to clamp this emitter's position within the world bounds.</summary>
     public bool ClampPosition
     {
@@ -698,22 +724,13 @@ public unsafe partial class Emitter
             return new LowPassFilter(native.GetTargetFilter(target.native));
     }
 
-    // Prototype, managed only
-    public LowPassFilter GetTargetOcclusionFilter(Emitter target)
+    /// <summary>Splits the target's filter in two, so its sound can be played muffled from its real position, and clearly from a portal</summary>
+    public vaudio.PortalSplit GetPortalSplit(Emitter target)
     {
         if (isManaged)
-            return new LowPassFilter(managed.GetTargetOcclusionFilter(target.managed));
+            return managed.GetPortalSplit(target.managed);
         else
-            throw new NotSupportedException("GetTargetOcclusionFilter isn't in the C SDK yet");
-    }
-
-    // Prototype, managed only
-    public LowPassFilter GetTargetPermeationFilter(Emitter target)
-    {
-        if (isManaged)
-            return new LowPassFilter(managed.GetTargetPermeationFilter(target.managed));
-        else
-            throw new NotSupportedException("GetTargetPermeationFilter isn't in the C SDK yet");
+            throw new NotSupportedException("GetPortalSplit is not in the C SDK yet");
     }
 
     public void ResetTrails()
